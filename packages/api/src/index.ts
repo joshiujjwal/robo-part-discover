@@ -1,5 +1,4 @@
 import { getAuth } from '@clerk/express';
-import 'express';
 import { createApp } from './app.js';
 import { projectRepository } from './db/projectRepository.js';
 import { prisma } from './db/client.js';

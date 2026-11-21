@@ -113,6 +113,7 @@ Create two Vercel projects connected to this GitHub repository:
 |---|---|---|
 | Root Directory | `packages/ui` | `packages/api` |
 | Framework | Vite | Express |
+| Install Command | `npm ci --include=dev --prefix ../..` | `npm ci --include=dev --prefix ../..` |
 | Build Command | `npm run build` | `npm run db:generate && npm run build` |
 | Output Directory | `dist` | Framework default |
 | Node.js | 22.x | 22.x |
@@ -121,6 +122,10 @@ Keep **Include source files outside of the Root Directory** enabled for both
 projects. Workspace dependencies and frontend schemas require the repository
 root and API source. The checked-in workspace `vercel.json` files configure
 frameworks and builds; root directories are Vercel project settings.
+Installation runs against the root lockfile so shared TypeScript and test-type
+dependencies remain available during builds. The root `packages/api/app.ts`
+adapter takes precedence over the injectable `src/app.ts` factory and forwards
+the configured handler from `src/index.ts`, preserving isolated factory tests.
 
 Deploy the API first, then set `VITE_API_URL` on the frontend to its stable
 production origin (without `/api/v1`). Set `FRONTEND_ORIGIN` on the API to the

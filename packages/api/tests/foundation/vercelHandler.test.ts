@@ -1,5 +1,6 @@
-import type { Server } from 'node:http';
+import { createServer, type RequestListener, type Server } from 'node:http';
 import { afterEach, expect, it, vi } from 'vitest';
+import { z } from 'zod';
 
 vi.mock('@clerk/express', () => ({
   getAuth: vi.fn(),
@@ -11,24 +12,29 @@ vi.mock('../../src/db/projectRepository.js', () => ({
 
 let server: Server | undefined;
 
-// FAILING: Vercel selects app.ts, which currently exports only a factory.
 afterEach(async () => {
   vi.unstubAllEnvs();
-  if (server)
+  const activeServer = server;
+  if (activeServer)
     await new Promise<void>((resolve, reject) =>
-      server?.close((error) => (error ? reject(error) : resolve())),
+      activeServer.close((error) => (error ? reject(error) : resolve())),
     );
 });
 
-it('serves planning requests from the app.ts handler that Vercel selects before index.ts', async () => {
+it('serves planning requests from the root adapter while preserving the injectable app factory', async () => {
+  vi.stubEnv('VERCEL', '1');
   vi.stubEnv('DATABASE_URL', '');
   vi.stubEnv('CLERK_SECRET_KEY', '');
   vi.stubEnv('CLERK_PUBLISHABLE_KEY', '');
-  const entry = await import('../../src/app.js');
+  const entry = await import('../../app.js');
   expect(entry).toHaveProperty('default', expect.any(Function));
-  server = entry.default.listen(0, '127.0.0.1');
-  await new Promise<void>((resolve) => server?.once('listening', resolve));
-  const address = server.address();
+  const handler = z
+    .custom<RequestListener>((value) => typeof value === 'function')
+    .parse(Reflect.get(entry, 'default'));
+  const activeServer = createServer(handler).listen(0, '127.0.0.1');
+  server = activeServer;
+  await new Promise<void>((resolve) => activeServer.once('listening', resolve));
+  const address = activeServer.address();
   if (!address || typeof address === 'string')
     throw new Error('No handler test address');
   const base = `http://127.0.0.1:${address.port}`;
