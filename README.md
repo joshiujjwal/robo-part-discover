@@ -66,7 +66,7 @@ RoboPartDiscover returns:
 | Wiring Render | KiCanvas / SVG generation |
 | Database | PostgreSQL + Prisma ORM |
 | Auth | Clerk |
-| Deployment | Docker + Railway |
+| Deployment | Vercel frontend/API + hosted PostgreSQL |
 
 ---
 
@@ -104,6 +104,51 @@ frontend environment files. For cloud storage in production, use:
 ```bash
 npm run db:migrate:deploy
 ```
+
+### Deploy with Vercel
+
+Create two Vercel projects connected to this GitHub repository:
+
+| Setting | Frontend | API |
+|---|---|---|
+| Root Directory | `packages/ui` | `packages/api` |
+| Framework | Vite | Express |
+| Build Command | `npm run build` | `npm run db:generate && npm run build` |
+| Output Directory | `dist` | Framework default |
+| Node.js | 22.x | 22.x |
+
+Keep **Include source files outside of the Root Directory** enabled for both
+projects. Workspace dependencies and frontend schemas require the repository
+root and API source. The checked-in workspace `vercel.json` files configure
+frameworks and builds; root directories are Vercel project settings.
+
+Deploy the API first, then set `VITE_API_URL` on the frontend to its stable
+production origin (without `/api/v1`). Set `FRONTEND_ORIGIN` on the API to the
+frontend's stable production origin and redeploy. Vite environment variables
+are embedded at build time, so changing them requires rebuilding the frontend.
+Use production aliases, not deployment-specific preview URLs.
+
+Discovery and browser-local saves need no additional credentials. To enable
+private cloud saves, configure `DATABASE_URL`, `CLERK_SECRET_KEY` and
+`CLERK_PUBLISHABLE_KEY` on the API, plus `VITE_CLERK_PUBLISHABLE_KEY` on the
+frontend. Configure the frontend domain in Clerk and apply
+`npm run db:migrate:deploy` to the intended PostgreSQL database before enabling
+saves. Use provider-supported connection pooling for API traffic and a separate
+database for preview deployments. Never put secret keys or database URLs in
+`VITE_*` variables.
+
+The native Clerk integration initially supplies development-instance keys when
+no custom domain is configured, even in Vercel's production environment. This
+supports a public prototype, not production-ready authentication. Configure an
+owned custom domain and Clerk's required DNS records before switching to a
+production instance. Its `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` must also be mapped
+to `VITE_CLERK_PUBLISHABLE_KEY` on the frontend and `CLERK_PUBLISHABLE_KEY` on
+the API. Only the publishable key belongs in browser-exposed variables.
+
+Run Vercel CLI deployments from the repository root with an explicit
+`--project` and `--scope`. Do not run from a workspace when the project's
+Root Directory already points to that workspace. `.vercelignore` excludes
+local environment files, caches and the user-owned `goal.md` from CLI uploads.
 
 ### Run Tests
 

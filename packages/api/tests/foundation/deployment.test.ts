@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// FAILING: the local-only entrypoint does not export an app for Vercel.
 const runtime = vi.hoisted(() => {
   const app = { listen: vi.fn(() => ({ close: vi.fn() })) };
   return { app, createApp: vi.fn(() => app) };

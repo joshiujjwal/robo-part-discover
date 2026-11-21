@@ -124,6 +124,8 @@ docs/adr/       # Architecture decisions — read before proposing changes
 - Tailwind is supplied by the Vite `virtual:tailwind.css` plugin, not a source CSS file or external CDN.
 - Database integration tests always create private PostgreSQL instances; they never migrate a user's configured database or create system users.
 - Starter-template selection preserves mission requirements. Part/architecture edits clear its identity; pending evidence never becomes approval because a template was selected.
+- Vercel uses the default app export in `packages/api/src/index.ts`; local listener and shutdown hooks run only outside Vercel. Generate Prisma before the API build.
+- Both Vercel projects need source files outside their workspace Root Directory. Deploy CLI commands from the repository root and use stable production origins for `VITE_API_URL` and `FRONTEND_ORIGIN`.
 
 - Prisma client must be instantiated as a singleton — see `src/db/client.ts`. Instantiating per-request causes connection pool exhaustion.
 - The SSE endpoint `/api/v1/generate` holds the connection open for up to 30s — set `res.setTimeout(35000)` to avoid Express default 30s timeout killing it early.

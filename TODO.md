@@ -22,6 +22,13 @@ configurations support known quantities and explicit review gaps; edits invalida
 their template identity. Manufacturer-linked catalog entries remain pending human
 review, and no complete template is purchase-ready.
 
+### Vercel deployment
+
+- [x] Verify serverless app export and workspace build configuration
+- [ ] Publish frontend and API with production URL configuration and Git updates
+- [ ] Verify production browser journeys, local recovery and exports
+- [ ] Provision production PostgreSQL and Clerk for private cloud saves
+
 ## Historical Generation Roadmap
 
 Firmware, wiring and full-stack generation are deferred. The historical tasks
