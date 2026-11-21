@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SignInButton, UserButton, useAuth } from '@clerk/clerk-react';
+import { SignInButton, UserButton, useAuth } from '@clerk/react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { Draft } from '@robo-part-discover/api/types';
 import {

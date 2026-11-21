@@ -3,6 +3,12 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      // Existing test mocks still name the pre-Core-3 SDK.
+      '@clerk/clerk-react': '@clerk/react',
+    },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['tests/foundation/setup.ts'],

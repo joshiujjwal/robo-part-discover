@@ -12,7 +12,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@clerk/clerk-react": "^5.61.12",
+    "@clerk/react": "^6.19.4",
     "@robo-part-discover/api": "*",
     "@tanstack/react-query": "^5.90.0",
     "react": "^18.3.1",

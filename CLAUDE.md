@@ -127,6 +127,7 @@ docs/adr/       # Architecture decisions — read before proposing changes
 - Vercel uses `packages/api/app.ts` to forward the configured `src/index.ts` handler. Keep the injectable `src/app.ts` factory free of eager database imports; tests set private DB env before importing the singleton.
 - Both Vercel projects need source files outside their workspace Root Directory. Deploy CLI commands from the repository root and use stable production origins for `VITE_API_URL` and `FRONTEND_ORIGIN`.
 - Vercel's default workspace install omits root dev dependencies. Both workspace configs use `npm ci --include=dev --prefix ../..` so UI build-time test types resolve from the root lockfile.
+- Newly provisioned Clerk apps require Core 3 SDKs. Production UI imports `@clerk/react`; Vitest maps legacy `@clerk/clerk-react` mocks to it so existing tests remain unchanged.
 
 - Prisma client must be instantiated as a singleton — see `src/db/client.ts`. Instantiating per-request causes connection pool exhaustion.
 - The SSE endpoint `/api/v1/generate` holds the connection open for up to 30s — set `res.setTimeout(35000)` to avoid Express default 30s timeout killing it early.
