@@ -1,0 +1,31 @@
+import type { Draft } from '@robo-part-discover/api/types';
+
+export const draft: Draft = {
+  version: 1,
+  id: 'c79e5701-7aec-4c54-aef7-38b4ab373f22',
+  revision: 0,
+  catalogRevision: 'test',
+  brief: {
+    description: 'humanoid that talks and waves',
+    purpose: 'unknown',
+    morphology: 'humanoid',
+    morphologyStrength: 'preferred',
+    mobility: 'unknown',
+    capabilities: ['speech', 'gestures'],
+    budgetCents: null,
+    environment: 'unknown',
+    control: 'unknown',
+    skill: 'unknown',
+    payloadKg: null,
+    reachMm: null,
+    runtimeMinutes: null,
+    privacy: 'unknown',
+    existingPartIds: [],
+    confirmedAssumptions: [],
+  },
+  architectureId: null,
+  selections: [],
+  staleSubsystems: [],
+  decisions: {},
+  history: [],
+};

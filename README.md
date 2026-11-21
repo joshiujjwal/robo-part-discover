@@ -1,6 +1,6 @@
 # RoboPartDiscover 🤖
 
-> **bolt.new for robotics** — describe your robot project and instantly get a hardware BOM, firmware code, wiring diagrams, and a full software stack.
+> **A goal-first robot builder** — clarify what your robot should do, compare architectures, choose subsystems, then select compatible parts.
 
 ![Status](https://img.shields.io/badge/status-🚧%20Early%20Development-orange)
 ![Stack](https://img.shields.io/badge/stack-TypeScript%20%7C%20Node.js%20%7C%20React-blue)
@@ -9,6 +9,37 @@
 ---
 
 ## What It Does
+
+The current implementation direction is a PCPartPicker-style robot planner:
+goal → requirements → architecture comparison → subsystems → parts → saved build.
+Beginners and advanced builders use the same evidence-based compatibility rules.
+The first catalog targets small indoor wheeled robots and tabletop humanoid/torso
+kits. Walking humanoids remain exploration-only. Prices are dated observations,
+not live quotes, and unknown specifications never count as verified compatibility.
+
+Firmware, wiring, assembly generation and autonomous ordering are deferred.
+The original generation vision below is historical context, not an implemented
+feature list. See `docs/spec.md` and the current roadmap in `TODO.md`.
+
+### Working prototype and current limits
+
+The guided discovery API and frontend support requirements, architecture
+comparison, subsystem exploration, source-linked starter configurations and
+parts, compatibility gaps, local drafts and BOM exports. The initial Pololu
+product observations are pending human
+review; **no build is currently labeled purchase-ready**. Torso options are
+conceptual until a qualifying reviewed kit is added.
+
+Local discovery does not require AI, supplier, database or account credentials.
+Cloud saves additionally require configured Clerk keys, PostgreSQL and applied
+migrations. Persistence integration tests cover real migrations, owner isolation,
+concurrent saves and sharing on a private PostgreSQL 16 instance without Docker.
+
+The wheeled starter fills one assembled platform, four AAA cells and its
+programming cable after applicable requirements are confirmed. Changing a
+quantity makes it a custom build and triggers revalidation. The Poppy Torso
+reference explains a table-mounted upper-body option, but is not a complete
+selectable BOM or a current supplier quote.
 
 You type: *"Build me a 4-wheeled line-following robot with obstacle avoidance and WiFi telemetry."*
 
@@ -48,16 +79,30 @@ cd robo-part-discover
 
 # Install dependencies
 npm install
+npm run db:generate
 
 # Set up environment
 cp .env.example .env
-# Edit .env with your API keys
+# Local discovery works without provider keys.
+# Export server variables from your environment when enabling cloud saves.
 
-# Run database migrations
-npm run db:migrate
+# Optional cloud storage: start PostgreSQL and apply migrations
+# docker compose up -d
+# export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/robopartdiscover
+# export CLERK_SECRET_KEY=... CLERK_PUBLISHABLE_KEY=...
+# Set VITE_CLERK_PUBLISHABLE_KEY in packages/ui/.env.local
+# Then:
+# npm run db:migrate
 
-# Start dev servers (frontend + backend)
+# Start dev servers (frontend + backend), without cloud configuration
 npm run dev
+```
+
+The API uses port 3001 and the frontend uses port 5173. Keep secret keys out of
+frontend environment files. For cloud storage in production, use:
+
+```bash
+npm run db:migrate:deploy
 ```
 
 ### Run Tests
@@ -66,7 +111,16 @@ npm run dev
 npm test              # all tests
 npm run test:watch    # watch mode
 npm run test:coverage # with coverage report
+npm run test:integration # private PostgreSQL; no shared database used
+npx playwright install chromium
+npm run test:e2e      # isolated Chromium user journeys
+npm run catalog:validate # validates observations, not build readiness
 ```
+
+Integration tests require a non-root account and the installed platform-specific
+`embedded-postgres` package. They use random loopback ports, temporary
+directories and generated credentials, and stop/remove their database after the
+suite. They do not migrate the database in your configured `DATABASE_URL`.
 
 ### Lint & Format
 

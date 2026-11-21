@@ -1,5 +1,54 @@
 # RoboPartDiscover — Feature Specification
 
+## Current Contract: Goal-First Builder
+
+This section supersedes the historical generation specification below.
+
+**Flow:** mission → clarified requirements → compared architectures → subsystem
+decisions → selected parts → compatibility report and saved revision.
+
+The builder supports beginners and advanced users with identical compatibility
+semantics. A humanoid request first clarifies purpose, required capabilities and
+morphology. Walking is never inferred from appearance. Unknown answers remain
+unknown; users may explore, but required unknowns block complete-build claims.
+
+Initial scope is US/USD, indoor wheeled builds and tabletop torso kits, limited
+to reviewed configurations. Walking humanoids and unreviewed configurations are
+exploration-only. Supplier offers are dated observations, not live quotes.
+Firmware, wiring, CAD/simulation and automatic ordering are deferred.
+
+Canonical runtime contracts live in `packages/api/src/types/index.ts` and are
+validated with Zod. Mission and architecture precede specific components.
+Catalog parts have stable IDs and provenance; offers are separate observations.
+Compatibility checks return pass/fail/unknown/not-applicable with evidence.
+Unknown critical facts block a complete claim. Review coverage is not safety
+certification and does not imply a physical build was tested.
+
+Local drafts require no login. Cloud projects require an account, remain private
+by default, enforce ownership and use revision checks. Public sharing is opt-in.
+API responses use `{ data }` or `{ error: { code, message } }`.
+
+### Starter configurations
+
+`BuildTemplate` records documented capabilities, required mission constraints,
+known part quantities, evidence, missing information and a separate review
+record. An empty torso reference remains informative but cannot be selected as
+a complete list. A pending wheeled configuration may populate a draft for
+exploration after relevant requirements are confirmed; it does not grant
+purchase readiness.
+
+`POST /api/v1/transition` accepts `{ draft, action: "template", templateId }`.
+The service verifies architecture, purpose, mobility, environment, control and
+capability scope without changing the mission. Applied template identity is
+stored in the draft; subsequent architecture, requirement or selection changes
+clear it and preserve the previous state in history.
+
+`POST /api/v1/analyze` includes constraint-aware template options. Legacy drafts
+without `templateId` remain valid. Prisma persists these fields inside the
+existing validated JSON snapshot; no additional database column is required.
+
+## Historical Generation Specification (Deferred)
+
 **Version:** 0.1.0-draft  
 **Author:** joshiujjwal  
 **Status:** Draft — awaiting Phase 1 implementation

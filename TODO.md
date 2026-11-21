@@ -1,5 +1,32 @@
 # RoboPartDiscover — Task Breakdown
 
+## Current Roadmap: Goal-First Robot Builder
+
+This roadmap supersedes the original generation phases below. Do not mark catalog
+review or physical testing complete from generated code or plausible part data.
+
+- [x] Align product contracts and evidence boundaries
+- [x] Establish runnable workspace, test, lint, build and database foundations
+- [x] Define mission, discovery, architecture, catalog and revision schemas
+- [ ] Curate manufacturer-evidenced wheeled and tabletop torso templates
+- [x] Implement adaptive discovery and architecture comparison
+- [x] Implement subsystem selection and evidence-based compatibility checks
+- [x] Implement quantities, dated pricing and BOM exports
+- [x] Implement local drafts, private cloud saves and opt-in sharing
+- [x] Build beginner and advanced guided experiences
+- [ ] Verify release journeys and catalog evidence
+
+The prototype passes unit/API/component tests, real PostgreSQL migration and
+persistence integration, lint, builds and four Chromium user journeys. Starter
+configurations support known quantities and explicit review gaps; edits invalidate
+their template identity. Manufacturer-linked catalog entries remain pending human
+review, and no complete template is purchase-ready.
+
+## Historical Generation Roadmap
+
+Firmware, wiring and full-stack generation are deferred. The historical tasks
+below remain for reference and are not prerequisites for the current MVP.
+
 ## How to Use This File
 
 Work one task at a time. Before each task:

@@ -117,6 +117,14 @@ docs/adr/       # Architecture decisions — read before proposing changes
 
 ## Non-Obvious Gotchas
 
+- Browser imports use `@robo-part-discover/api/types`. Keep that barrel limited to pure Zod schemas/types; never export server modules, database clients or credentials through it.
+- The current builder uses Zod 4; refined arrays expose `.element`, not the Zod 3 `.innerType().element` pattern.
+- Prisma is pinned to 6.12 and Tinypool overridden to a patched 2.x release for Node 20-compatible tooling. Review advisories before changing these constraints; do not blindly run `npm audit fix --force`.
+- Catalog source observations are not reviewed build templates. Pending entries and critical unknowns must never produce a complete-build claim.
+- Tailwind is supplied by the Vite `virtual:tailwind.css` plugin, not a source CSS file or external CDN.
+- Database integration tests always create private PostgreSQL instances; they never migrate a user's configured database or create system users.
+- Starter-template selection preserves mission requirements. Part/architecture edits clear its identity; pending evidence never becomes approval because a template was selected.
+
 - Prisma client must be instantiated as a singleton — see `src/db/client.ts`. Instantiating per-request causes connection pool exhaustion.
 - The SSE endpoint `/api/v1/generate` holds the connection open for up to 30s — set `res.setTimeout(35000)` to avoid Express default 30s timeout killing it early.
 - Octopart's free tier enforces a **per-minute** rate limit, not just hourly. Implement a token bucket, not just a counter.
