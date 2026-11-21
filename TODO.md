@@ -25,9 +25,18 @@ review, and no complete template is purchase-ready.
 ### Vercel deployment
 
 - [x] Verify serverless app export and workspace build configuration
-- [ ] Publish frontend and API with production URL configuration and Git updates
-- [ ] Verify production browser journeys, local recovery and exports
-- [ ] Provision production PostgreSQL and Clerk for private cloud saves
+- [x] Publish frontend and API with production URL configuration and Git updates
+- [x] Verify deployed browser journeys, local recovery and exports
+- [x] Provision hosted PostgreSQL and Clerk development-instance private cloud saves
+- [ ] Configure an owned custom domain, Clerk DNS and production-instance authentication
+
+The live prototype is https://robo-part-discover.vercel.app with a dedicated
+Neon database and automatic GitHub `main` deployments for both Vercel projects.
+All 57 API/unit/component/integration tests and four deployed Chromium journeys
+pass. Live account verification covers sign-in, private save/reload, owner
+isolation, concurrent updates, immutable public snapshots and revocation.
+Synthetic verification users and projects were removed afterward. Production
+authentication and human hardware-catalog review remain explicit release gates.
 
 ## Historical Generation Roadmap
 

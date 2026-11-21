@@ -23,6 +23,17 @@ feature list. See `docs/spec.md` and the current roadmap in `TODO.md`.
 
 ### Working prototype and current limits
 
+**Live prototype:** https://robo-part-discover.vercel.app
+
+**API health:** https://robo-part-discover-api.vercel.app/health
+
+Both Vercel projects deploy automatically from GitHub `main`. A dedicated Neon
+PostgreSQL database has the project migration applied. Browser sign-in, private
+save/reload, owner isolation, revision conflicts, opt-in public snapshots and
+revocation have been verified on the deployed app, alongside the four builder
+journeys. Clerk currently uses a development instance; an owned custom domain
+and Clerk DNS/production-instance configuration remain a production release gate.
+
 The guided discovery API and frontend support requirements, architecture
 comparison, subsystem exploration, source-linked starter configurations and
 parts, compatibility gaps, local drafts and BOM exports. The initial Pololu
