@@ -52,6 +52,13 @@ quantity makes it a custom build and triggers revalidation. The Poppy Torso
 reference explains a table-mounted upper-body option, but is not a complete
 selectable BOM or a current supplier quote.
 
+The home page also includes example project breakdowns: an apartment
+plant-watering rover concept, a LeRobot/SO-101 tabletop learning reference, and
+UMI demonstration capture with a separate robot-deployment path. Each explains
+subsystems, open questions, simpler alternatives and limitations. Planning an
+example opens an editable mission with no architecture or parts preselected.
+External hardware guides are linked, not imported as reviewed catalog kits.
+
 You type: *"Build me a 4-wheeled line-following robot with obstacle avoidance and WiFi telemetry."*
 
 RoboPartDiscover returns:

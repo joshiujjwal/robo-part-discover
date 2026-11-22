@@ -10,7 +10,6 @@ import { ExampleProjects } from '../../src/components/ExampleProjects';
 
 afterEach(cleanup);
 
-// FAILING
 describe('example project planning', () => {
   it('breaks apartment plant watering into decisions before starting an editable mission', () => {
     const onStart = vi.fn();
@@ -42,12 +41,12 @@ describe('example project planning', () => {
     });
     expect(
       within(project)
-        .getByRole('link', { name: 'LeRobot project' })
+        .getByRole('link', { name: /^LeRobot project/ })
         .getAttribute('href'),
     ).toBe('https://github.com/huggingface/lerobot');
     expect(
       within(project)
-        .getByRole('link', { name: 'SO-101 hardware guide' })
+        .getByRole('link', { name: /^SO-101 hardware guide/ })
         .getAttribute('href'),
     ).toBe('https://huggingface.co/docs/lerobot/so101');
     expect(
@@ -69,7 +68,11 @@ describe('example project planning', () => {
         name: 'Hand-held demonstration capture rig',
       }),
     ).toBeTruthy();
-    expect(within(project).getByText(/not an autonomous robot/i)).toBeTruthy();
+    expect(
+      within(project).getByText(
+        /^UMI is a demonstration.*not an autonomous robot/i,
+      ),
+    ).toBeTruthy();
     fireEvent.click(
       within(project).getByRole('button', {
         name: 'Plan the robot deployment',
@@ -89,7 +92,9 @@ describe('example project planning', () => {
     expect(
       screen.getByRole('article', { name: 'Water apartment plants' }),
     ).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Starting…' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Use this as my mission' }),
+    );
     expect(onStart).not.toHaveBeenCalled();
   });
 });

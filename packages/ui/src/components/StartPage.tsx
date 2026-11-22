@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import type { ArchitectureId } from '@robo-part-discover/api/types';
 import { RobotFigure } from './RobotFigure';
+import { ExampleProjects } from './ExampleProjects';
 import { t } from '../lib/i18n';
 
 const STARTING_POINTS = [
@@ -195,6 +196,7 @@ export function StartPage({ isPending, onStart }: StartPageProps) {
           </p>
         </aside>
       </div>
+      <ExampleProjects isPending={isPending} onStart={onStart} />
       <ol
         aria-label={t('How planning works')}
         className="mt-8 grid grid-cols-2 gap-5 border-t border-slate-200 pt-6 sm:grid-cols-4"

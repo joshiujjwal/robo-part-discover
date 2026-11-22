@@ -32,7 +32,7 @@ review, and no complete template is purchase-ready.
 
 The live prototype is https://robo-part-discover.vercel.app with a dedicated
 Neon database and automatic GitHub `main` deployments for both Vercel projects.
-All 62 API/unit/component/integration tests and four Chromium journeys
+All 66 API/unit/component/integration tests and four Chromium journeys
 pass. Live account verification covers sign-in, private save/reload, owner
 isolation, concurrent updates, immutable public snapshots and revocation.
 Synthetic verification users and projects were removed afterward. Production
@@ -49,6 +49,16 @@ The refinement preserves the same mission transitions, architecture eligibility,
 compatibility checks and evidence boundaries. Five additional component tests
 cover task entry, pending-state protection and stage orientation. Desktop and
 mobile browser checks cover the entry, mission, architecture and subsystem views.
+
+### Example projects
+
+- [x] Add apartment plant-watering concept with system choices and simpler alternatives
+- [x] Link LeRobot/SO-101 and UMI references without claiming integrated or reviewed builds
+- [x] Start editable example missions without preselecting architecture or parts
+
+Four new component tests cover breakdowns, source links, UMI capture/deployment
+boundaries and pending-state protection. Desktop/mobile browser checks confirm
+all three examples start with unconfirmed requirements and empty selections.
 
 ## Historical Generation Roadmap
 
