@@ -10,7 +10,6 @@ import { StartPage } from '../../src/components/StartPage';
 
 afterEach(cleanup);
 
-// FAILING
 describe('choosing a robot goal', () => {
   it('offers task-based starting points without making a hardware decision', () => {
     const onStart = vi.fn();

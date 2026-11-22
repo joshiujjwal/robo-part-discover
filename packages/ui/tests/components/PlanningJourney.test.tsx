@@ -4,7 +4,6 @@ import { PlanningJourney } from '../../src/components/PlanningJourney';
 
 afterEach(cleanup);
 
-// FAILING
 describe('planning-stage orientation', () => {
   it('explains locked stages and enables them only after an architecture is chosen', () => {
     const onSelect = vi.fn();

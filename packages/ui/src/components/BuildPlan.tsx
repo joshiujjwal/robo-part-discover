@@ -6,6 +6,7 @@ import type {
 } from '@robo-part-discover/api/types';
 import type { Analysis } from '../api/client';
 import { money, t } from '../lib/i18n';
+import { RobotFigure } from './RobotFigure';
 
 /** Architecture comparison view before component selection. */
 export interface ArchitectureCardsProps {
@@ -36,8 +37,18 @@ export function ArchitectureCards({
         {analysis.architectures.map((option) => (
           <article
             key={option.id}
-            className={`rounded-2xl border p-6 ${draft.architectureId === option.id ? 'border-teal-600 bg-teal-50' : 'border-slate-200 bg-white'}`}
+            className={`rounded-xl border p-5 sm:p-6 ${draft.architectureId === option.id ? 'border-teal-600 bg-teal-50' : 'border-slate-200 bg-white'}`}
           >
+            <div className="mb-4 flex items-center gap-5 border-b border-slate-200 pb-4">
+              <div className="h-28 w-32 shrink-0">
+                <RobotFigure architecture={option.id} />
+              </div>
+              <p className="text-xs leading-relaxed text-slate-600">
+                {t(
+                  'Concept silhouette. Compare the mission fit and limitations below; this is not a reviewed build.',
+                )}
+              </p>
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xl font-semibold text-slate-900">
                 {t(option.title)}

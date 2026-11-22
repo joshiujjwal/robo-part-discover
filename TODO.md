@@ -32,11 +32,23 @@ review, and no complete template is purchase-ready.
 
 The live prototype is https://robo-part-discover.vercel.app with a dedicated
 Neon database and automatic GitHub `main` deployments for both Vercel projects.
-All 57 API/unit/component/integration tests and four deployed Chromium journeys
+All 62 API/unit/component/integration tests and four Chromium journeys
 pass. Live account verification covers sign-in, private save/reload, owner
 isolation, concurrent updates, immutable public snapshots and revocation.
 Synthetic verification users and projects were removed afterward. Production
 authentication and human hardware-catalog review remain explicit release gates.
+
+### Product-design refinement
+
+- [x] Introduce task-based starting choices and conceptual robot-form illustrations
+- [x] Group mission fields by job/shape, operating context and practical limits
+- [x] Explain each planning stage and why downstream steps are locked
+- [x] Improve mobile control sizing, keyboard focus, placeholder contrast and heading balance
+
+The refinement preserves the same mission transitions, architecture eligibility,
+compatibility checks and evidence boundaries. Five additional component tests
+cover task entry, pending-state protection and stage orientation. Desktop and
+mobile browser checks cover the entry, mission, architecture and subsystem views.
 
 ## Historical Generation Roadmap
 

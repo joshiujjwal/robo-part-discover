@@ -22,9 +22,10 @@ import {
 } from './components/BuildPlan';
 import { CloudProjects } from './components/CloudProjects';
 import { TemplatePicker } from './components/TemplatePicker';
-
-const STAGES = ['Mission', 'Architecture', 'Subsystems', 'Parts'] as const;
-type Stage = (typeof STAGES)[number];
+import {
+  PlanningJourney,
+  type PlanningStage,
+} from './components/PlanningJourney';
 
 /** The app is provider-independent unless a configured account provider is supplied. */
 export interface AppProps {
@@ -39,7 +40,7 @@ export function App({ hasAccountProvider = false }: AppProps) {
   const [feedback, setFeedback] = useState<string | null>(
     initial.draft ? 'Local draft restored.' : null,
   );
-  const [stage, setStage] = useState<Stage>('Mission');
+  const [stage, setStage] = useState<PlanningStage>('Mission');
   const [isAdvanced, setIsAdvanced] = useState(false);
   const [cloudProject, setCloudProject] = useState<Project | null>(null);
   const [publicId, setPublicId] = useState(() =>
@@ -80,12 +81,13 @@ export function App({ hasAccountProvider = false }: AppProps) {
   const mutation = useMutation({
     mutationFn: async (
       action:
-        { description: string } | { transition: Transition; nextStage?: Stage },
-    ): Promise<{ draft: Draft; nextStage?: Stage; isNew: boolean }> => {
+        | { description: string }
+        | { transition: Transition; nextStage?: PlanningStage },
+    ): Promise<{ draft: Draft; nextStage?: PlanningStage; isNew: boolean }> => {
       if ('description' in action)
         return {
           draft: await createDraft(action.description),
-          nextStage: 'Mission' satisfies Stage,
+          nextStage: 'Mission' satisfies PlanningStage,
           isNew: true,
         };
       if (!draft || isReadOnly) throw new Error('This snapshot is read-only.');
@@ -137,12 +139,12 @@ export function App({ hasAccountProvider = false }: AppProps) {
     leavePublic();
   }
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-slate-50 text-slate-900 selection:bg-teal-100 selection:text-teal-950 [&_button]:min-h-11 [&_button]:transition-colors [&_button]:duration-150 [&_button]:focus-visible:outline [&_button]:focus-visible:outline-2 [&_button]:focus-visible:outline-offset-4 [&_button]:focus-visible:outline-teal-700 [&_a]:focus-visible:outline [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-4 [&_a]:focus-visible:outline-teal-700 [&_input]:placeholder:text-slate-500 [&_textarea]:placeholder:text-slate-500">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8">
           <a
             href="/"
-            className="flex items-center gap-3 font-bold tracking-tight text-slate-950"
+            className="flex min-h-11 items-center gap-3 font-bold tracking-tight text-slate-950"
           >
             <span
               aria-hidden="true"
@@ -152,8 +154,11 @@ export function App({ hasAccountProvider = false }: AppProps) {
             </span>
             {t('RoboPartDiscover')}
           </a>
-          <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800">
-            {t('Goal-first robot planning · preview')}
+          <span className="text-xs font-medium text-slate-600">
+            <span className="hidden sm:inline">
+              {t('Goal-first robot planning · ')}
+            </span>
+            {t('Preview')}
           </span>
         </div>
       </header>
@@ -210,12 +215,7 @@ export function App({ hasAccountProvider = false }: AppProps) {
           <div className="pt-7">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
-                  {t(
-                    isReadOnly ? 'Public snapshot' : 'Local planning workspace',
-                  )}
-                </p>
-                <h1 className="mt-2 text-2xl font-bold text-slate-950">
+                <h1 className="max-w-3xl text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
                   {t(activeDraft.brief.description)}
                 </h1>
                 <p className="mt-1 text-sm text-slate-500">
@@ -254,26 +254,11 @@ export function App({ hasAccountProvider = false }: AppProps) {
               </p>
             )}
             {!isReadOnly && (
-              <nav
-                aria-label={t('Planning stages')}
-                className="mt-6 flex flex-wrap gap-2"
-              >
-                {STAGES.map((item, index) => (
-                  <button
-                    key={item}
-                    aria-current={stage === item ? 'step' : undefined}
-                    onClick={() => setStage(item)}
-                    disabled={
-                      (item === 'Parts' || item === 'Subsystems') &&
-                      !activeDraft.architectureId
-                    }
-                    className={`rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-40 ${stage === item ? 'bg-teal-700 text-white' : 'border border-slate-200 bg-white text-slate-600'}`}
-                  >
-                    <span aria-hidden="true">{index + 1} · </span>
-                    {t(item)}
-                  </button>
-                ))}
-              </nav>
+              <PlanningJourney
+                stage={stage}
+                hasArchitecture={activeDraft.architectureId !== null}
+                onSelect={setStage}
+              />
             )}
             {analysis.isFetching && (
               <p role="status" className="mt-5 text-sm text-slate-500">
@@ -296,7 +281,7 @@ export function App({ hasAccountProvider = false }: AppProps) {
                 </button>
               </div>
             )}
-            <div className="mt-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+            <div className="mt-7 border-t border-slate-200 pt-7">
               {isReadOnly ? (
                 <>
                   <h2 className="text-xl font-semibold">
@@ -470,7 +455,7 @@ export function App({ hasAccountProvider = false }: AppProps) {
               }}
             />
           ) : (
-            <aside className="mt-6 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+            <aside className="mt-8 border-t border-slate-200 py-6 text-sm text-slate-600">
               <h2 className="font-semibold text-slate-900">
                 {t('Local-first, private by default')}
               </h2>

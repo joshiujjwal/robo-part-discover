@@ -89,7 +89,7 @@ export function CloudProjects({
   });
   if (!isSignedIn)
     return (
-      <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+      <section className="mt-8 border-t border-slate-200 py-6">
         <h2 className="font-semibold text-slate-900">
           {t('Private cloud projects')}
         </h2>
@@ -106,7 +106,7 @@ export function CloudProjects({
       </section>
     );
   return (
-    <section className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+    <section className="mt-8 border-t border-slate-200 py-6">
       <div className="flex items-center justify-between">
         <h2 className="font-semibold text-slate-900">
           {t('Private cloud projects')}

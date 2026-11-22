@@ -42,7 +42,7 @@ const LABELS: Record<string, string> = {
   perception: 'Perception',
 };
 const FIELD_CLASS =
-  'mt-2 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-300';
+  'mt-2 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-300';
 
 interface SelectFieldProps {
   name: string;
@@ -177,77 +177,106 @@ export function DiscoveryForm({
             className={FIELD_CLASS}
           />
         </label>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <SelectField
-            name="purpose"
-            label="Purpose"
-            value={brief.purpose}
-            options={missionBriefSchema.shape.purpose.options}
-          />
-          <SelectField
-            name="morphology"
-            label="Morphology"
-            value={brief.morphology}
-            options={missionBriefSchema.shape.morphology.options}
-          />
-          <SelectField
-            name="morphologyStrength"
-            label="Morphology preference strength"
-            value={brief.morphologyStrength}
-            options={missionBriefSchema.shape.morphologyStrength.options}
-          />
-          <SelectField
-            name="mobility"
-            label="Mobility"
-            value={brief.mobility}
-            options={missionBriefSchema.shape.mobility.options}
-          />
-          <label className="text-sm font-medium text-slate-700">
-            {t('Budget (USD)')}
-            <input
-              name="budget"
-              type="number"
-              min="0"
-              max="1000000"
-              step="0.01"
-              placeholder={t('Unknown')}
-              defaultValue={
-                brief.budgetCents === null ? '' : brief.budgetCents / 100
-              }
-              className={FIELD_CLASS}
+        <fieldset>
+          <legend className="font-semibold text-slate-900">
+            {t('The job and the shape')}
+          </legend>
+          <p className="mt-1 text-sm text-slate-600">
+            {t(
+              'Morphology means physical shape. Keep it unknown if the task matters more than the silhouette.',
+            )}
+          </p>
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <SelectField
+              name="purpose"
+              label="Purpose"
+              value={brief.purpose}
+              options={missionBriefSchema.shape.purpose.options}
             />
-          </label>
-          <SelectField
-            name="environment"
-            label="Environment"
-            value={brief.environment}
-            options={missionBriefSchema.shape.environment.options}
-          />
-          <SelectField
-            name="control"
-            label="Control"
-            value={brief.control}
-            options={missionBriefSchema.shape.control.options}
-          />
-          <SelectField
-            name="skill"
-            label="Build experience"
-            value={brief.skill}
-            options={missionBriefSchema.shape.skill.options}
-          />
-          <label className="text-sm font-medium text-slate-700">
-            {t('Runtime (minutes)')}
-            <input
-              name="runtime"
-              type="number"
-              min="0"
-              step="1"
-              placeholder={t('Unknown')}
-              defaultValue={brief.runtimeMinutes ?? ''}
-              className={FIELD_CLASS}
+            <SelectField
+              name="morphology"
+              label="Morphology"
+              value={brief.morphology}
+              options={missionBriefSchema.shape.morphology.options}
             />
-          </label>
-        </div>
+            <SelectField
+              name="morphologyStrength"
+              label="Morphology preference strength"
+              value={brief.morphologyStrength}
+              options={missionBriefSchema.shape.morphologyStrength.options}
+            />
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend className="font-semibold text-slate-900">
+            {t('Where and how it works')}
+          </legend>
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <SelectField
+              name="mobility"
+              label="Mobility"
+              value={brief.mobility}
+              options={missionBriefSchema.shape.mobility.options}
+            />
+            <SelectField
+              name="environment"
+              label="Environment"
+              value={brief.environment}
+              options={missionBriefSchema.shape.environment.options}
+            />
+            <SelectField
+              name="control"
+              label="Control"
+              value={brief.control}
+              options={missionBriefSchema.shape.control.options}
+            />
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend className="font-semibold text-slate-900">
+            {t('Your practical limits')}
+          </legend>
+          <p className="mt-1 text-sm text-slate-600">
+            {t(
+              'Leave unconfirmed limits blank. A missing budget or runtime is not zero.',
+            )}
+          </p>
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <label className="text-sm font-medium text-slate-700">
+              {t('Budget (USD)')}
+              <input
+                name="budget"
+                type="number"
+                min="0"
+                max="1000000"
+                step="0.01"
+                placeholder={t('Unknown')}
+                defaultValue={
+                  brief.budgetCents === null ? '' : brief.budgetCents / 100
+                }
+                className={FIELD_CLASS}
+              />
+            </label>
+            <SelectField
+              name="skill"
+              label="Build experience"
+              value={brief.skill}
+              options={missionBriefSchema.shape.skill.options}
+            />
+            <label className="text-sm font-medium text-slate-700">
+              {t('Runtime (minutes)')}
+              <input
+                name="runtime"
+                type="number"
+                min="0"
+                step="1"
+                placeholder={t('Unknown')}
+                defaultValue={brief.runtimeMinutes ?? ''}
+                className={FIELD_CLASS}
+              />
+            </label>
+          </div>
+        </fieldset>
         <fieldset>
           <legend className="text-sm font-semibold text-slate-800">
             {t('Capabilities')}
@@ -257,7 +286,7 @@ export function DiscoveryForm({
               (capability) => (
                 <label
                   key={capability}
-                  className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  className="flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50 has-[:checked]:text-teal-950"
                 >
                   <input
                     type="checkbox"
