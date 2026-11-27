@@ -49,13 +49,25 @@ interface SelectFieldProps {
   label: string;
   value: string;
   options: readonly string[];
+  question?: string;
 }
 
-function SelectField({ name, label, value, options }: SelectFieldProps) {
+function SelectField({
+  name,
+  label,
+  value,
+  options,
+  question,
+}: SelectFieldProps) {
   return (
     <label className="text-sm font-medium text-slate-700">
-      {t(label)}
-      <select name={name} defaultValue={value} className={FIELD_CLASS}>
+      {t(question ?? label)}
+      <select
+        aria-label={t(label)}
+        name={name}
+        defaultValue={value}
+        className={FIELD_CLASS}
+      >
         {options.map((option) => (
           <option key={option} value={option}>
             {t(LABELS[option] ?? option)}
@@ -139,14 +151,14 @@ export function DiscoveryForm({
       </h2>
       <p className="mt-2 text-slate-600">
         {t(
-          'A goal is not a parts list. Leave anything unconfirmed as Unknown; no defaults become requirements.',
+          'Tell us what you know. Leave the rest as Unknown and you can come back to it later.',
         )}
       </p>
       {questions.length > 0 && (
-        <aside className="mt-5 rounded-xl border border-teal-200 bg-teal-50 p-4">
-          <h3 className="font-semibold text-teal-950">
-            {t('Questions worth answering')}
-          </h3>
+        <details className="mt-4 text-sm text-slate-700">
+          <summary className="min-h-11 cursor-pointer font-semibold">
+            {t('Need help deciding what matters?')}
+          </summary>
           <ul className="mt-2 space-y-2">
             {questions.slice(0, 3).map((question) => (
               <li key={question.field}>
@@ -157,7 +169,7 @@ export function DiscoveryForm({
               </li>
             ))}
           </ul>
-        </aside>
+        </details>
       )}
       <form
         className="mt-6 space-y-6"
@@ -183,25 +195,28 @@ export function DiscoveryForm({
           </legend>
           <p className="mt-1 text-sm text-slate-600">
             {t(
-              'Morphology means physical shape. Keep it unknown if the task matters more than the silhouette.',
+              'You do not need to choose a shape yet. Start with what it should accomplish.',
             )}
           </p>
           <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <SelectField
               name="purpose"
               label="Purpose"
+              question="What is it for?"
               value={brief.purpose}
               options={missionBriefSchema.shape.purpose.options}
             />
             <SelectField
               name="morphology"
               label="Morphology"
+              question="Do you have a robot shape in mind?"
               value={brief.morphology}
               options={missionBriefSchema.shape.morphology.options}
             />
             <SelectField
               name="morphologyStrength"
               label="Morphology preference strength"
+              question="Must it have that shape?"
               value={brief.morphologyStrength}
               options={missionBriefSchema.shape.morphologyStrength.options}
             />
@@ -215,18 +230,21 @@ export function DiscoveryForm({
             <SelectField
               name="mobility"
               label="Mobility"
+              question="How should it move?"
               value={brief.mobility}
               options={missionBriefSchema.shape.mobility.options}
             />
             <SelectField
               name="environment"
               label="Environment"
+              question="Where will it work?"
               value={brief.environment}
               options={missionBriefSchema.shape.environment.options}
             />
             <SelectField
               name="control"
               label="Control"
+              question="How will you control it?"
               value={brief.control}
               options={missionBriefSchema.shape.control.options}
             />

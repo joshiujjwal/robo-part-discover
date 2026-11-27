@@ -6,6 +6,11 @@ import { t } from '../lib/i18n';
 
 const STARTING_POINTS = [
   {
+    goal: 'a robot that waters plants in my apartment',
+    context:
+      'Start with the plants, their location and how you want to water them',
+  },
+  {
     goal: 'humanoid that talks and waves',
     context: 'Interaction, gestures and human-shaped alternatives',
   },
@@ -52,16 +57,16 @@ export function StartPage({ isPending, onStart }: StartPageProps) {
   const [description, setDescription] = useState('');
   const id = useId();
   return (
-    <section className="py-8 sm:py-12">
+    <section className="mx-auto max-w-2xl py-8 sm:py-12">
       <h1 className="max-w-2xl text-balance text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-5xl">
         {t('Start with a goal. Not a shopping cart.')}
       </h1>
       <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-slate-600 sm:text-lg">
         {t(
-          'Tell us the job. Clarify what it needs, compare physical approaches, then choose the systems and parts that belong together.',
+          'What should your robot do? Start with the task. We will help you work out the kind of robot and parts afterward.',
         )}
       </p>
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
+      <div className="mt-6">
         <div>
           <form
             aria-busy={isPending}
@@ -86,7 +91,7 @@ export function StartPage({ isPending, onStart }: StartPageProps) {
               required
               maxLength={2000}
               rows={3}
-              placeholder={t('A robot that…')}
+              placeholder={t('For example: water the plants in my apartment')}
               className="mt-3 block w-full rounded-lg border border-slate-300 p-4 text-base placeholder:text-slate-500 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-200 disabled:bg-slate-50"
             />
             <p
@@ -94,7 +99,7 @@ export function StartPage({ isPending, onStart }: StartPageProps) {
               className="mt-3 text-sm leading-relaxed text-slate-600"
             >
               {t(
-                'Start with the task and where it happens. You do not need to know the robot type or any parts yet.',
+                'Next: tell us where it works and what matters to you. No robotics knowledge needed.',
               )}
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
@@ -115,10 +120,10 @@ export function StartPage({ isPending, onStart }: StartPageProps) {
             aria-label={t('Choose a starting point')}
           >
             <h2 className="text-sm font-semibold text-slate-900">
-              {t('Choose a starting point')}
+              {t('Or try a goal')}
             </h2>
             <p className="mt-1 text-sm text-slate-600">
-              {t('These start a mission, not a preselected shopping list.')}
+              {t('You can change it afterward.')}
             </p>
             <ul className="mt-3 divide-y divide-slate-200">
               {STARTING_POINTS.map((example, index) => (
@@ -160,7 +165,12 @@ export function StartPage({ isPending, onStart }: StartPageProps) {
             </ul>
           </div>
         </div>
-        <aside className="rounded-xl border border-slate-200 bg-slate-100 p-5 sm:p-6">
+      </div>
+      <details className="mt-6 border-t border-slate-200 pt-5">
+        <summary className="min-h-11 cursor-pointer text-sm font-semibold text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700">
+          {t('Why choose the job before the robot shape?')}
+        </summary>
+        <aside className="mt-3 rounded-xl bg-slate-100 p-5 sm:p-6">
           <h2 className="text-xl font-semibold tracking-tight text-slate-950">
             {t('One goal. Different robots.')}
           </h2>
@@ -195,34 +205,13 @@ export function StartPage({ isPending, onStart }: StartPageProps) {
             )}
           </p>
         </aside>
-      </div>
-      <ExampleProjects isPending={isPending} onStart={onStart} />
-      <ol
-        aria-label={t('How planning works')}
-        className="mt-8 grid grid-cols-2 gap-5 border-t border-slate-200 pt-6 sm:grid-cols-4"
-      >
-        {[
-          ['Mission', 'What does success look like?'],
-          ['Architecture', 'Which physical form fits?'],
-          ['Subsystems', 'How will it work?'],
-          ['Parts', 'What belongs in the build?'],
-        ].map(([title, question], index) => (
-          <li key={title} className="flex gap-3">
-            <span
-              aria-hidden="true"
-              className="text-sm font-medium text-slate-500"
-            >
-              {index + 1}
-            </span>
-            <div>
-              <p className="text-sm font-semibold text-slate-800">{t(title)}</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                {t(question)}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      </details>
+      <details className="mt-3 border-t border-slate-200 pt-5">
+        <summary className="min-h-11 cursor-pointer text-sm font-semibold text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700">
+          {t('Browse example projects')}
+        </summary>
+        <ExampleProjects isPending={isPending} onStart={onStart} />
+      </details>
     </section>
   );
 }
