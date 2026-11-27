@@ -10,7 +10,6 @@ import { StartPage } from '../../src/components/StartPage';
 
 afterEach(cleanup);
 
-// FAILING
 describe('visual task selection', () => {
   it('shows recognizable task scenes while preserving task-only mission creation', () => {
     const onStart = vi.fn();
